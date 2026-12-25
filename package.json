@@ -4,8 +4,8 @@
 	"description": "Taskflow — Express 5, TypeScript, and Drizzle ORM REST API",
 	"main": "server.js",
 	"scripts": {
-		"dev": "tsx watch src/server.ts"
-	},
+  "dev": "bun --watch src/server.ts"
+},
 	"dependencies": {
 		"cookie-parser": "^1.4.7",
 		"cors": "^2.8.6",
@@ -17,7 +17,7 @@
 		"@types/cors": "^2.8.19",
 		"@types/express": "^5.0.6",
 		"@types/node": "^26.6.11",
-		"tsx": "^4.23.15",
+		"tsx": "^4.23.16",
 		"typescript": "^7.0.2"
 	}
 }
