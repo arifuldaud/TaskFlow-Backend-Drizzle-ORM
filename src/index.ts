@@ -1,19 +1,14 @@
-import { db } from "./db";
+import {eq} from "drizzle-orm"
+import { db } from "./db/index";
+import { usersTable } from "./db/schema/user";
 
 const main = async () => {
-  try {
-    const result = await db.execute<{ now: Date }>(
-      "SELECT NOW()"
-    );
+const [created] =await db 
+.insert(usersTable)
+.values({name:"john",age:30,email:"john@gmail.com"})
+.returning()
+console.log("Created:",created)
 
-    console.log("Database connected successfully!");
-    console.log("Current Database Time:", result.rows);
-  } catch (error) {
-    console.error("Database connection failed:", error);
-    process.exitCode = 1;
-  } finally {
-    await db.$client.end();
-  }
-};
-
+await db.$client.end()
+}
 main();
