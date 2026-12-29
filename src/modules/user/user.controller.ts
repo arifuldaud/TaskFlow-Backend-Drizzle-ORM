@@ -1,13 +1,14 @@
 import { Request, Response } from "express";
-
-
 import * as userService from "./user.service"
 import { usersSync } from "drizzle-orm/neon";
 import { user } from '../../db/schema/user';
 import { update } from './user.repository';
+import { createUserSchema } from "./user.validation";
+
 
 export const createUser = async (req:Request,res:Response) =>{
-const result = await userService.createUser(req.body)
+
+    const result = await userService.createUser(req.body)
 if(!result.ok) {
     res.status(409).json({
     succes:false,
