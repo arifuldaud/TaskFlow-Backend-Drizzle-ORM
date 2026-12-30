@@ -1,6 +1,5 @@
 
-import { object, z } from "zod";
-import { update } from './user.repository';
+import { z } from "zod";
 
 export const createUserSchema = z.object({
   name: z

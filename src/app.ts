@@ -6,6 +6,7 @@ import { usersTable } from './db/schema/user';
 
 import { eq } from "drizzle-orm";
 import { userRoutes } from "./modules/user/user.routes";
+import { globalErrorHandler } from "./errors/globalErrorhandler";
 
 export const app = express();
 
@@ -69,3 +70,12 @@ app.get("/", (_req: Request, res: Response) => {
 // })
 
 app.use("/api/users",userRoutes)
+
+
+// Not FOund Middlware
+
+app.use((_req:Request,res:Response)=>{
+	res.status(404).json({message:"Route not found"})
+})
+
+app.use(globalErrorHandler)

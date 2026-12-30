@@ -1,0 +1,22 @@
+import {
+	boolean,
+	integer,
+	pgEnum,
+	pgTable,
+	text,
+	varchar,
+} from "drizzle-orm/pg-core";
+import { usersTable } from "@/db/schema/user";
+
+export const priorityEnum = pgEnum("todo_priority", ["low", "medium", "high"]);
+
+export const todosTable = pgTable("todos", {
+	id: integer().primaryKey().generatedAlwaysAsIdentity(),
+	userId: integer("user_id")
+		.notNull()
+		.references(() => usersTable.id, { onDelete: "cascade" }),
+	title: varchar({ length: 255 }).notNull(),
+	description: text(),
+	isDone: boolean("is_Done").notNull().default(false),
+	priority: priorityEnum().notNull().default("medium"),
+});
