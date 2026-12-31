@@ -5,7 +5,7 @@
 		"types": ["node"],
 		"outDir": "./dist",
 		"rootDir": ".",
-        "paths": {
+		"paths": {
 			"@/*": ["./src/*"]
 		},
 		"strict": true,

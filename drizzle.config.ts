@@ -6,7 +6,7 @@ export default defineConfig({
 	schema: "./src/db/schema",
 	dialect: "postgresql",
 	dbCredentials: {
-		// biome-ignore format: keep the
+		// biome-ignore lint: This is definitely a string
 		url: process.env.DATABASE_URL!,
 	},
 });
