@@ -11,6 +11,9 @@ dist/
 # OS & Editors
 .DS_Store
 .vscode/
+!.vscode/
+.vscode/*
+!.vscode/settings.json
 .idea/
 
 # Logs & Testing

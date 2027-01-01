@@ -1,6 +1,6 @@
 import {eq} from "drizzle-orm"
-import { db } from "./db/index";
-import { usersTable } from "./db/schema/user";
+import { db } from "@/db";
+import { usersTable } from "@/db/schema/user";
 
 const main = async () => {
 const [created] =await db 

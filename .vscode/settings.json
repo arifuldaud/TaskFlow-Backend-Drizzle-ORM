@@ -1,0 +1,5 @@
+{
+    "js/ts.tsdk.path": "node_modules\\typescript",
+    "typescript.preferences.importModuleSpecifier": "non-relative",
+    "javascript.preferences.importModuleSpecifier": "non-relative"
+}

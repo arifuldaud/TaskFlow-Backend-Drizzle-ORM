@@ -1,12 +1,12 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { type Request, type Response } from "express";
-import { db } from "./db";
-import { usersTable } from './db/schema/user';
+import { db } from "@/db";
+import { usersTable } from "@/db/schema/user";
 
 import { eq } from "drizzle-orm";
-import { userRoutes } from "./modules/user/user.routes";
-import { globalErrorHandler } from "./errors/globalErrorhandler";
+import { userRoutes } from "@/modules/user/user.routes";
+import { globalErrorHandler } from "@/errors/globalErrorhandler";
 
 export const app = express();
 
